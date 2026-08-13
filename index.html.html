@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسترگرام | پلتفرم هوشمند کمپین‌های تبلیغاتی AI</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800;900&display=swap');
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif !important;
+        }
+
+        body {
+            background: #030712;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(225, 29, 72, 0.2) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .mrgram-container {
+            width: 100%;
+            max-width: 1050px;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 40px 80px -15px rgba(0, 0, 0, 0.8), 0 0 50px rgba(225, 29, 72, 0.15);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mrgram-header {
+            background: rgba(30, 41, 59, 0.4);
+            padding: 20px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .mrgram-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .mrgram-logo-svg {
+            width: 44px;
+            height: 44px;
+            filter: drop-shadow(0 0 12px rgba(244, 63, 94, 0.5));
+        }
+
+        .mrgram-brand-text h2 {
+            font-size: 1.4rem;
+            color: #ffffff;
+            font-weight: 900;
+        }
+
+        .mrgram-brand-text h2 span {
+            background: linear-gradient(135deg, #f43f5e, #fb7185);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .mrgram-badge-ai {
+            font-size: 0.7rem;
+            background: rgba(244, 63, 94, 0.15);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            color: #fb7185;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-right: 6px;
+            font-weight: 600;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-control {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            padding: 9px 16px;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-control:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+        }
+
+        .btn-reset-header {
+            border-color: rgba(244, 63, 94, 0.3);
+            color: #fb7185;
+        }
+
+        .btn-reset-header:hover {
+            background: #f43f5e;
+            color: #fff;
+        }
+
+        .mrgram-tabs {
+            display: flex;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 10px 28px 0 28px;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            padding: 14px 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.25s ease;
+            border-radius: 12px 12px 0 0;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover { color: #f43f5e; background: rgba(244, 63, 94, 0.05); }
+        .tab-btn.active { color: #f43f5e; border-bottom-color: #f43f5e; background: rgba(30, 41, 59, 0.7); }
+
+        .tab-content { display: none; padding: 28px; animation: fadeIn 0.4s ease-in-out; }
+        .tab-content.active { display: block; }
+
+        .product-hero-banner {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 20px 24px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-product-link {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            color: #fff !important;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 0.88rem;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .chat-box {
+            height: 420px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding-right: 8px;
+        }
+
+        .chat-msg {
+            max-width: 90%;
+            padding: 18px 22px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .bot-msg {
+            background: rgba(30, 41, 59, 0.8);
+            color: #f8fafc;
+            align-self: flex-start;
+            border-bottom-right-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .user-msg {
+            background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+            color: #ffffff;
+            align-self: flex-end;
+            border-bottom-left-radius: 4px;
+        }
+
+        .quick-chips-container { display: flex; gap: 10px; overflow-x: auto; padding: 10px 0; }
+        .chip-btn {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .chat-input-area { display: flex; gap: 12px; margin-top: 14px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+        .chat-input-area input {
+            flex: 1; padding: 16px 20px; border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(15, 23, 42, 0.8); color: #fff; outline: none;
+        }
+
+        .btn-send {
+            background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+            color: white; border: none; padding: 0 28px; border-radius: 16px; cursor: pointer; font-weight: bold;
+        }
+
+        .btn-input-reset {
+            background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(244, 63, 94, 0.4);
+            color: #fb7185; padding: 0 18px; border-radius: 16px; cursor: pointer;
+        }
+
+        .analytics-dashboard-card {
+            background: rgba(10, 15, 30, 0.85); border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px; padding: 24px; margin-top: 14px;
+        }
+
+        .dash-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 16px; margin-bottom: 20px; }
+        .dash-avatar { width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, #6366f1, #e11d48); display: flex; align-items: center; justify-content: center; font-weight: 900; color: white; }
+        .dash-score-badge { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; padding: 8px 20px; border-radius: 20px; font-weight: 800; }
+
+        .channels-summary-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; background: rgba(15, 23, 42, 0.6); padding: 12px 16px; border-radius: 16px; }
+        .channel-pill { font-size: 0.82rem; background: rgba(30, 41, 59, 0.9); padding: 6px 14px; border-radius: 12px; color: #cbd5e1; }
+        .channel-pill b { color: #fff; }
+
+        .swot-grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+        .swot-card { background: rgba(30, 41, 59, 0.7); border-radius: 20px; padding: 18px; border: 1px solid rgba(255, 255, 255, 0.08); }
+        .swot-card-s { border-top: 4px solid #10b981; }
+        .swot-card-w { border-top: 4px solid #f43f5e; }
+        .swot-card-o { border-top: 4px solid #38bdf8; }
+        .swot-card-t { border-top: 4px solid #f59e0b; }
+
+        .pricing-grid, .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 20px; }
+        .price-card, .feature-card { background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; padding: 24px; }
+        .price-card.popular { border: 2px solid #f43f5e; background: linear-gradient(180deg, rgba(30, 41, 59, 0.9) 0%, rgba(225, 29, 72, 0.15) 100%); }
+
+        .btn-action-opt { background: rgba(15, 23, 42, 0.9); border: 1px solid #f43f5e; color: #fb7185; padding: 12px 20px; border-radius: 14px; cursor: pointer; font-weight: 700; margin-top: 10px; }
+        .cta-btn-link { display: inline-block; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white !important; text-decoration: none; padding: 12px 22px; border-radius: 14px; font-weight: bold; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="mrgram-container">
+    <div class="mrgram-header">
+        <div class="mrgram-brand">
+            <svg class="mrgram-logo-svg" viewBox="0 0 100 100" fill="none">
+                <rect width="100" height="100" rx="28" fill="#E11D48"/>
+                <circle cx="50" cy="50" r="15" stroke="white" stroke-width="6"/>
+            </svg>
+            <div class="mrgram-brand-text">
+                <h2>مستر<span>گرام</span> <span class="mrgram-badge-ai">Live API Connected</span></h2>
+            </div>
+        </div>
+        <div class="header-controls">
+            <button class="btn-control" onclick="window.print()">🖨️ پرینت گزارش</button>
+            <button class="btn-control btn-reset-header" onclick="resetChat()">🔄 آنالیز جدید</button>
+        </div>
+    </div>
+
+    <div class="mrgram-tabs">
+        <button class="tab-btn active" onclick="switchTab('chatTab', this)">🤖 دستیار کمپین و چت‌بات</button>
+        <button class="tab-btn" onclick="switchTab('swotTab', this)">📊 داشبورد ۳۶۰ درجه</button>
+        <button class="tab-btn" onclick="switchTab('pricingTab', this)">💎 پلن‌ها و قیمت‌گذاری (Pricing)</button>
+        <button class="tab-btn" onclick="switchTab('featuresTab', this)">⚡ قابلیت‌های پلتفرم (Features)</button>
+    </div>
+
+    <div id="chatTab" class="tab-content active">
+        <div class="product-hero-banner">
+            <div>
+                <h3 style="color:#fff;">✨ پلتفرم استودیو هوش مصنوعی مسترگرام</h3>
+                <p style="color:#94a3b8; font-size:0.85rem;">تولید خودکار سناریو و ساخت ویدیو با تحلیل زنده API شبکه های اجتماعی</p>
+            </div>
+            <a href="/products/ai-studio" class="btn-product-link" target="_blank">🚀 ورود به محصول ما</a>
+        </div>
+
+        <div class="chat-box" id="mrgramChatBox">
+            <div class="chat-msg bot-msg">
+                سلام! 🚀 به پلتفرم آنالیز زنده **مسترگرام** خوش آمدید.<br><br>لطفاً برای شروع **نام و نام خانوادگی** خود را وارد کنید:
+            </div>
+        </div>
+
+        <div class="quick-chips-container">
+            <button class="chip-btn" onclick="fillAndSend('تعرفه پکیج‌ها چقدر است؟')">💰 مشاهده قیمت‌ها</button>
+            <button class="chip-btn" onclick="fillAndSend('کمپین AI چطور کار می‌کنه؟')">⚡ نحوه عملکرد AI</button>
+        </div>
+
+        <div class="chat-input-area">
+            <button class="btn-input-reset" onclick="resetChat()">🔄 ریست</button>
+            <input type="text" id="mrgramUserInput" placeholder="پاسخ را بنویسید..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button class="btn-send" onclick="sendMessage()">ارسال</button>
+        </div>
+    </div>
+
+    <div id="swotTab" class="tab-content">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <h3 style="color:#fff;">🌐 داشبورد تحلیل ۳۶۰ درجه زنده</h3>
+            <p style="color:#94a3b8; font-size:0.88rem;">استخراج شده از APIهای یوتیوب، اینستاگرام و سرور وب‌سایت شما</p>
+        </div>
+        <div id="dashboardPlaceholder">
+            <p style="text-align:center; color:#64748b; padding:50px 0;">اطلاعات خود را در چت‌بات وارد کنید تا آنالیز زنده انجام شود.</p>
+        </div>
+    </div>
+
+    <div id="pricingTab" class="tab-content">
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3 style="color:#fff;">استارتاپ</h3>
+                <div style="font-size:1.5rem; color:#fb7185; margin:10px 0;">۱,۴۹۰,۰۰۰ تومان</div>
+                <p style="color:#94a3b8; font-size:0.85rem;">مناسب ساخت ۱ ویدیو ویروسی AI</p>
+            </div>
+            <div class="price-card popular">
+                <h3 style="color:#fff;">رشد ۳۶۰ درجه</h3>
+                <div style="font-size:1.5rem; color:#fb7185; margin:10px 0;">۵,۹۰۰,۰۰۰ تومان/ماه</div>
+                <p style="color:#94a3b8; font-size:0.85rem;">۸ ویدیو AI + آنالیز مداوم API و تقویم محتوایی</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="featuresTab" class="tab-content">
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>📡 اتصال مستقیم API</h3>
+                <p style="color:#94a3b8; font-size:0.85rem;">دریافت داده‌های زنده و بدون خطا از آمار دقیق کانال‌ها و وب‌سایت.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎬 تولید سناریو هوشمند</h3>
+                <p style="color:#94a3b8; font-size:0.85rem;">خلق قلاب‌های ویروسی ۳ ثانیه‌ای مختص حوزه کاری شما.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let step = 1;
+    let customerName = '', businessType = '', instaHandle = '', youtubeHandle = '', websiteUrl = '';
+
+    function switchTab(tabId, el) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        el.classList.add('active');
+    }
+
+    function fillAndSend(txt) {
+        document.getElementById('mrgramUserInput').value = txt;
+        sendMessage();
+    }
+
+    function resetChat() {
+        step = 1; customerName = ''; businessType = ''; instaHandle = ''; youtubeHandle = ''; websiteUrl = '';
+        document.getElementById('mrgramChatBox').innerHTML = `<div class="chat-msg bot-msg">🔄 سیستم ریست شد.<br><br>لطفاً **نام و نام خانوادگی** خود را وارد کنید:</div>`;
+    }
+
+    async function sendMessage() {
+        const input = document.getElementById('mrgramUserInput');
+        const val = input.value.trim();
+        if (!val) return;
+
+        const chatBox = document.getElementById('mrgramChatBox');
+        chatBox.innerHTML += `<div class="chat-msg user-msg">${val}</div>`;
+        input.value = '';
+
+        if (step === 1) {
+            customerName = val; step = 2;
+            chatBox.innerHTML += `<div class="chat-msg bot-msg">خوشبختانه **${customerName}** عزیز! 👋<br>حوزه کاری یا نوع کسب‌وکارتان را وارد کنید:</div>`;
+        } else if (step === 2) {
+            businessType = val; step = 3;
+            chatBox.innerHTML += `<div class="chat-msg bot-msg">آیدی **اینستاگرام** خود را وارد کنید (یا بنویسید ندارم):</div>`;
+        } else if (step === 3) {
+            instaHandle = val; step = 4;
+            chatBox.innerHTML += `<div class="chat-msg bot-msg">آیدی **کانال یوتیوب** خود را وارد کنید (مثال: @mychannel یا ندارم):</div>`;
+        } else if (step === 4) {
+            youtubeHandle = val; step = 5;
+            chatBox.innerHTML += `<div class="chat-msg bot-msg">آدرس **وب‌سایت** را وارد کنید (یا بنویسید ندارم):</div>`;
+        } else if (step === 5) {
+            websiteUrl = val; step = 6;
+            
+            chatBox.innerHTML += `<div class="chat-msg bot-msg">⏳ در حال اتصال به API و آنالیز زنده داده‌ها... لطفاً چند لحظه شکیبا باشید.</div>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // 🚀 فراخوانی واقعی API سرور بک‌اند
+            try {
+                const response = await fetch('http://localhost:5000/api/analyze-omnichannel', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: customerName,
+                        businessType: businessType,
+                        instagram: instaHandle,
+                        youtube: youtubeHandle,
+                        website: websiteUrl
+                    })
+                });
+
+                const result = await response.json();
+                const data = result.data;
+
+                const ytInfo = data.realStats.youtube 
+                    ? `تعداد سابسکرایبر: <b>${data.realStats.youtube.subscribers}</b> | کل بازدیدها: <b>${data.realStats.youtube.views}</b>`
+                    : 'داده زنده یوتیوب یافت نشد / ثبت نشده';
+
+                const webInfo = data.realStats.website 
+                    ? `وضعیت سرور: <b>${data.realStats.website.status}</b> | SSL: <b>${data.realStats.website.hasSSL ? 'فعال ✅' : 'غیرفعال ❌'}</b>`
+                    : 'ثبت نشده';
+
+                const dashHTML = `
+                🌐 **گزارش آنالیز زنده دریافت شده از API**
+                <div class="analytics-dashboard-card">
+                    <div class="dash-header">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <div class="dash-avatar">${customerName.substring(0, 2)}</div>
+                            <div>
+                                <h4 style="color:#fff;">${customerName} (${businessType})</h4>
+                                <span style="color:#94a3b8; font-size:0.8rem;">آنالیز بر اساس داده‌های زنده سرور</span>
+                            </div>
+                        </div>
+                        <span class="dash-score-badge">امتیاز کل: ${data.swotMetrics.overallScore}/۱۰۰</span>
+                    </div>
+
+                    <div class="channels-summary-bar">
+                        <div class="channel-pill">📸 اینستاگرام: <b>${instaHandle}</b></div>
+                        <div class="channel-pill">🔴 یوتیوب API: <b>${youtubeHandle}</b></div>
+                        <div class="channel-pill">💻 سایت: <b>${websiteUrl}</b></div>
+                    </div>
+
+                    <div style="background:rgba(15,23,42,0.7); padding:14px; border-radius:14px; margin-bottom:16px; font-size:0.88rem;">
+                        📊 **نتایج استخراج شده از API یوتیوب:**<br>${ytInfo}<br><br>
+                        💻 **آنالیز فنی وب‌سایت:**<br>${webInfo}
+                    </div>
+
+                    <div class="swot-grid-container">
+                        <div class="swot-card swot-card-s">
+                            <h4 style="color:#34d399;">💪 نقاط قوت</h4>
+                            <p style="font-size:0.85rem; color:#cbd5e1; margin-top:6px;">نرخ تعامل تخمینی: ${data.swotMetrics.engagementRate}</p>
+                        </div>
+                        <div class="swot-card swot-card-w">
+                            <h4 style="color:#fb7185;">⚠️ نیاز به ویدیو AI</h4>
+                            <p style="font-size:0.85rem; color:#cbd5e1; margin-top:6px;">شکاف محتوای تصویری: ${data.swotMetrics.contentGapRate}</p>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-action-opt" onclick="fetchAIScenario()">🎬 دریافت سناریوی پیشنهادی AI</button>
+                </div>
+                `;
+
+                chatBox.innerHTML += `<div class="chat-msg bot-msg">${dashHTML}</div>`;
+                document.getElementById('dashboardPlaceholder').innerHTML = dashHTML;
+
+            } catch (err) {
+                chatBox.innerHTML += `<div class="chat-msg bot-msg">⚠️ خطایی در اتصال به سرور بک‌اند رخ داد. از روشن بودن سرور Node.js روی پورت 5000 مطمئن شوید.</div>`;
+            }
+        }
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function fetchAIScenario() {
+        const chatBox = document.getElementById('mrgramChatBox');
+        try {
+            const res = await fetch('http://localhost:5000/api/generate-scenario', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ businessType, website: websiteUrl })
+            });
+            const data = await res.json();
+            const sc = data.scenario;
+
+            chatBox.innerHTML += `
+            <div class="chat-msg bot-msg">
+                🎬 **سناریوی هوشمند تولید ویدیو AI:**<br><br>
+                📌 **قلاب (Hook):** ${sc.hook}<br>
+                📌 **بدنه:** ${sc.body}<br>
+                📌 **دعوت به عمل (CTA):** ${sc.cta}<br><br>
+                <a href="/checkout" class="cta-btn-link" target="_blank">🚀 سفارش ساخت این ویدیو با AI</a>
+            </div>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+        } catch(e) {
+            alert('خطا در دریافت سناریو');
+        }
+    }
+</script>
+</body>
+</html>
